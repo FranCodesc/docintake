@@ -62,7 +62,16 @@ La solution `DocIntake.sln` è divisa in tre progetti, e ogni documento attraver
 
 **Ciclo di vita del documento**
 
-&#91;embedded content: ciclo di vita del documento · 5 stati\]
+```mermaid
+stateDiagram-v2
+    [*] --> Caricato
+    Caricato --> InElaborazione: il worker prende il documento
+    InElaborazione --> DaRevisionare: estrazione riuscita
+    InElaborazione --> Errore: chiamata fallita
+    Errore --> InElaborazione: nuova estrazione
+    DaRevisionare --> Confermato: revisione umana
+    Confermato --> [*]
+```
 
 Il worker porta il documento da Caricato a DaRevisionare; se la chiamata all'LLM fallisce passa in Errore e si rielabora con una nuova Estrazione.
 
