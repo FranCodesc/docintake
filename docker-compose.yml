@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: docintake-postgres
+    environment:
+      POSTGRES_USER: docintake
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: docintake
+    ports:
+      - "5432:5432"
+    volumes:
+      - docintake-pgdata:/var/lib/postgresql
+    restart: unless-stopped
+
+volumes:
+  docintake-pgdata:
